@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÔN KIỂM TRA CUỐI KÌ 1 – Toán 9 (KNTT)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX for Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .katex { font-size: 1.05em; }
+    .katex-display {
+      margin: 0.6rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER TỐI GIẢN -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-indigo-700 uppercase">
+          ĐỀ ÔN CUỐI KÌ 1 – TOÁN 9
+        </h1>
+        <p id="header-subtitle" class="text-xs text-slate-500 font-medium">Toán 9 (KNTT • Phạm vi HK1) • Đề số 01</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Nút chuyển Đề 01 / Đề 02 / Đề 03 -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+          <button id="exam-tab-1" onclick="switchExam(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-sm">
+            Đề 01
+          </button>
+          <button id="exam-tab-2" onclick="switchExam(2)" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            Đề 02
+          </button>
+          <button id="exam-tab-3" onclick="switchExam(3)" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900">
+            Đề 03
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH: HIỆN TỪNG CÂU -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 space-y-5">
+
+    <!-- Thanh chọn nhanh câu hỏi (6 câu tự luận) -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+      <div class="flex items-center justify-between text-xs text-slate-500 mb-2.5 px-1">
+        <span class="font-semibold text-slate-700">Danh sách câu hỏi (6 câu tự luận • Thời gian: 90 phút)</span>
+        <button onclick="resetAll()" class="text-rose-600 hover:underline font-medium">Ẩn tất cả đáp án</button>
+      </div>
+      <div id="question-nav" class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+
+    <!-- Khung hiển thị câu hỏi hiện tại -->
+    <section id="question-card" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+      <!-- Render bằng JS -->
+    </section>
+
+    <!-- Thanh điều hướng Trước / Sau -->
+    <div class="flex items-center justify-between gap-3 pt-1">
+      <button onclick="goQuestion(currentIndex - 1)" id="btn-prev"
+        class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed">
+        ← Câu trước
+      </button>
+
+      <span id="nav-counter" class="text-sm font-semibold text-slate-500">Câu 1 / 6</span>
+
+      <button onclick="goQuestion(currentIndex + 1)" id="btn-next"
+        class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition disabled:opacity-40 disabled:cursor-not-allowed">
+        Câu tiếp →
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    // ==================== ĐỀ SỐ 01 - TOÁN 9 KNTT (6 CÂU TỰ LUẬN) ====================
+    const QUESTIONS_DE1 = [
+      {
+        id: 1,
+        title: 'Câu 1 • Thực hiện phép tính căn thức',
+        question: 'Thực hiện phép tính: $$A = \\sqrt{(\\sqrt{3} - 2)^2} + \\frac{4\\sqrt{3} - 6}{\\sqrt{3}} - \\frac{6}{\\sqrt{3} + 1} + \\sqrt{12}$$',
+        solution: `
+          $$\\begin{aligned}
+          A &= \\sqrt{(\\sqrt{3} - 2)^2} + \\frac{4\\sqrt{3} - 6}{\\sqrt{3}} - \\frac{6}{\\sqrt{3} + 1} + \\sqrt{12} \\\\[6pt]
+            &= |\\sqrt{3} - 2| + \\frac{\\sqrt{3}(4 - 2\\sqrt{3})}{\\sqrt{3}} - \\frac{6(\\sqrt{3} - 1)}{2} + \\sqrt{2^2 \\cdot 3} \\\\[6pt]
+            &= (2 - \\sqrt{3}) + (4 - 2\\sqrt{3}) - 3(\\sqrt{3} - 1) + 2\\sqrt{3} \\\\[6pt]
+            &= 2 - \\sqrt{3} + 4 - 2\\sqrt{3} - 3\\sqrt{3} + 3 + 2\\sqrt{3} \\\\[6pt]
+            &= 9 - 4\\sqrt{3}
+          \\end{aligned}$$
+        `
+      },
+      {
+        id: 2,
+        title: 'Câu 2 • Phương trình & Bất phương trình',
+        question: `Giải các phương trình và bất phương trình sau:<br/>
+          <strong>a)</strong> $(3x - 2)(2x + 6) = 0$<br/>
+          <strong>b)</strong> $\\dfrac{x + 3}{x - 1} - \\dfrac{2}{x + 2} = \\dfrac{x^2 + 5}{(x - 1)(x + 2)}$<br/>
+          <strong>c)</strong> $3(x - 2) - 5(2x + 1) \\le 1 - 6x$`,
+        solution: `
+          <p><strong>a)</strong> $(3x - 2)(2x + 6) = 0$</p>
+          <p>Suy ra $3x - 2 = 0$ hoặc $2x + 6 = 0$</p>
+          <p>Do đó $x = \\dfrac{2}{3}$ hoặc $x = -3$.</p>
+          <p>Vậy phương trình có hai nghiệm là $x = \\dfrac{2}{3}$ và $x = -3$.</p>
+
+          <p class="mt-3"><strong>b)</strong> $\\dfrac{x + 3}{x - 1} - \\dfrac{2}{x + 2} = \\dfrac{x^2 + 5}{(x - 1)(x + 2)}$</p>
+          <p>Điều kiện xác định: $x \\ne 1$ và $x \\ne -2$.</p>
+          <p>Quy đồng mẫu thức và khử mẫu hai vế của phương trình, ta được:</p>
+          $$(x + 3)(x + 2) - 2(x - 1) = x^2 + 5$$
+          $$x^2 + 5x + 6 - 2x + 2 = x^2 + 5$$
+          $$3x = -3$$
+          $$x = -1 \\text{ (thỏa mãn điều kiện xác định).}$$
+          <p>Vậy phương trình có nghiệm là $x = -1$.</p>
+
+          <p class="mt-3"><strong>c)</strong> $3(x - 2) - 5(2x + 1) \\le 1 - 6x$</p>
+          $$3x - 6 - 10x - 5 \\le 1 - 6x$$
+          $$-7x - 11 \\le 1 - 6x$$
+          $$-x \\le 12$$
+          $$x \\ge -12$$
+          <p>Vậy nghiệm của bất phương trình là $x \\ge -12$.</p>
+        `
+      },
+      {
+        id: 3,
+        title: 'Câu 3 • Ứng dụng tỉ số lượng giác góc nhọn',
+        question: `Một xe nâng sửa chữa đèn đường chiếu sáng đô thị tại TP.HCM có cần nâng thẳng dài $15\\text{ m}$. Điểm khớp quay chân cần đặt tại điểm $C$ trên sàn xe, cách mặt đất một khoảng $CD = 1,8\\text{ m}$ ($CD \\perp$ mặt đất). Để sửa chữa bóng đèn cao áp tại vị trí $A$ trên đỉnh cột đèn thẳng đứng $AB$ ($AB \\perp$ mặt đất), người lái xe đã nâng cần lên góc $\\widehat{ACH} = 60^\\circ$ so với phương nằm ngang $CH$ ($H \\in AB, CH \\parallel DB$).
+          <div class="mt-3 flex justify-center">
+            <svg viewBox="0 0 320 340" class="w-64 sm:w-72 h-auto bg-white border border-slate-200 rounded-xl p-2">
+              <!-- Hình 1.png: Xe nâng sửa chữa đèn đường -->
+              <!-- Đường mặt đất ngang đen đậm -->
+              <line x1="12" y1="305" x2="262" y2="305" stroke="#000000" stroke-width="2.6"/>
+              <!-- Thân xe nâng màu xám nhạt + 2 bánh xe đen -->
+              <rect x="48" y="272" width="58" height="33" fill="#d9d9d9" stroke="#000000" stroke-width="1.6"/>
+              <circle cx="58" cy="299" r="5.2" fill="#000000"/>
+              <circle cx="96" cy="299" r="5.2" fill="#000000"/>
+              <!-- Mũi tên 2 đầu dọc 1,8 m bên trái xe -->
+              <line x1="48" y1="276" x2="48" y2="301" stroke="#000000" stroke-width="1.2"/>
+              <polyline points="45,280 48,274 51,280" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <polyline points="45,297 48,303 51,297" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <text x="11" y="292" font-size="11.5" font-weight="bold" fill="#000000">1,8 m</text>
+              <!-- Cột đèn thẳng đứng AB đen đậm -->
+              <line x1="220" y1="305" x2="220" y2="30" stroke="#000000" stroke-width="2.8"/>
+              <!-- Đường nét đứt ngang CH -->
+              <line x1="77" y1="272" x2="220" y2="272" stroke="#000000" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <!-- Cung góc 60° màu đỏ -->
+              <path d="M 101,272 A 24,24 0 0,0 89,251.2" fill="none" stroke="#ff0000" stroke-width="1.7"/>
+              <text x="104" y="261" font-size="13" fill="#ff0000">60 °</text>
+              <!-- Bóng đèn vàng trên đỉnh A -->
+              <circle cx="220" cy="30" r="6.8" fill="#c8c800" stroke="#000000" stroke-width="1.5"/>
+              <!-- Cần nâng màu xanh dương đậm dài 15 m -->
+              <line x1="77" y1="272" x2="220" y2="30" stroke="#0000ff" stroke-width="2.8"/>
+              <text x="135" y="138" transform="rotate(-59.4 135 138)" font-size="12" font-weight="bold" fill="#0000ff">Cần dài 15 m</text>
+              <!-- Chấm tròn đen tại A, C, D, H, B -->
+              <circle cx="220" cy="30" r="2.8" fill="#000000"/>
+              <circle cx="77" cy="272" r="2.8" fill="#000000"/>
+              <circle cx="77" cy="305" r="2.8" fill="#000000"/>
+              <circle cx="220" cy="272" r="2.8" fill="#000000"/>
+              <circle cx="220" cy="305" r="2.8" fill="#000000"/>
+              <!-- Nhãn chữ đen đậm y hệt hình 1.png -->
+              <text x="228" y="30" font-size="12.5" font-weight="bold" fill="#000000">A (Đèn)</text>
+              <text x="66" y="268" font-size="12.5" font-weight="bold" fill="#000000">C</text>
+              <text x="66" y="317" font-size="12.5" font-weight="bold" fill="#000000">D</text>
+              <text x="227" y="275" font-size="12.5" font-weight="bold" fill="#000000">H</text>
+              <text x="226" y="317" font-size="12.5" font-weight="bold" fill="#000000">B (Chân cột)</text>
+            </svg>
+          </div>
+          <strong>a)</strong> Tính chiều cao $AB$ của bóng đèn cao áp so với mặt đất (kết quả làm tròn đến chữ số thập phân thứ nhất).<br/>
+          <strong>b)</strong> Tính khoảng cách $DB$ từ chân cột đèn đến hình chiếu vuông góc của $C$ trên mặt đất.`,
+        solution: `
+          <p><strong>a)</strong> Vì $CH \\parallel DB$ và $AB \\perp DB$ nên $CH \\perp AB$ tại $H$, suy ra $\\widehat{CHB} = 90^\\circ$ (và $\\widehat{CHA} = 90^\\circ$).</p>
+          <p>Xét tứ giác $CDBH$ có $\\widehat{CDB} = \\widehat{DBH} = \\widehat{BHC} = 90^\\circ$ nên tứ giác $CDBH$ là hình chữ nhật, suy ra $HB = CD = 1,8\\text{ m}$ và $DB = CH$.</p>
+          <p>Xét $\\triangle AHC$ vuông tại $H$, ta có:</p>
+          $$AH = AC \\cdot \\sin \\widehat{ACH} = 15 \\cdot \\sin 60^\\circ = \\frac{15\\sqrt{3}}{2}\\text{ (m).}$$
+          <p>Chiều cao $AB$ của bóng đèn cao áp so với mặt đất là:</p>
+          $$AB = AH + HB = \\frac{15\\sqrt{3}}{2} + 1,8 \\approx 14,8\\text{ (m).}$$
+
+          <p class="mt-3"><strong>b)</strong> Xét $\\triangle AHC$ vuông tại $H$, ta có:</p>
+          $$CH = AC \\cdot \\cos \\widehat{ACH} = 15 \\cdot \\cos 60^\\circ = 15 \\cdot \\frac{1}{2} = 7,5\\text{ (m).}$$
+          <p>Vì $CDBH$ là hình chữ nhật nên khoảng cách $DB = CH = 7,5\\text{ (m)}$.</p>
+        `
+      },
+      {
+        id: 4,
+        title: 'Câu 4 • Thực tế độ dài cung tròn',
+        question: `Khuôn viên tiểu cảnh sinh thái của một trường học hình chữ nhật $ABCD$ có chiều dài cố định là $20\\text{ m}$ và chiều rộng là $x\\text{ (m)}$ ($0 < x < 10$). Ở một góc của khu đất, nhà trường xây dựng một hồ nước cảnh quan có dạng hình quạt tròn góc ở tâm $90^\\circ$ với bán kính đúng bằng chiều rộng $x\\text{ (m)}$ của mảnh đất (như hình vẽ). Phần diện tích còn lại của khu đất được lát đá làm lối đi tham quan.
+          <div class="mt-3 flex justify-center">
+            <svg viewBox="0 0 380 205" class="w-full max-w-sm h-auto bg-white border border-slate-200 rounded-xl p-2">
+              <!-- Hình 2.png: Khuôn viên ABCD và hồ nước quạt tròn gạch chéo -->
+              <defs>
+                <pattern id="h2_hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="7" stroke="#222222" stroke-width="1.15"/>
+                </pattern>
+              </defs>
+              <!-- Hình chữ nhật ABCD: A(30,48), B(320,48), C(320,174), D(30,174) => 290 x 126 -->
+              <rect x="30" y="48" width="290" height="126" fill="#f7f7f7" stroke="#000000" stroke-width="1.8"/>
+              <!-- Hình quạt tròn tâm D(30,174), R=126 từ A(30,48) đến E(156,174) -->
+              <path d="M 30,174 L 30,48 A 126,126 0 0,1 156,174 Z" fill="#cccccc" stroke="#000000" stroke-width="1.8"/>
+              <path d="M 30,174 L 30,48 A 126,126 0 0,1 156,174 Z" fill="url(#h2_hatch)"/>
+              <!-- Ô vuông trắng viền đen góc vuông tại D -->
+              <rect x="30" y="162" width="12" height="12" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+              <!-- Nhãn Hồ nước nền trắng bo góc -->
+              <rect x="50" y="122" width="56" height="19" rx="3" fill="#ffffff" fill-opacity="0.9"/>
+              <text x="78" y="135" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#000000">Hồ nước</text>
+              <!-- Đường gióng chấm & mũi tên 20 m phía trên -->
+              <line x1="30" y1="24" x2="30" y2="48" stroke="#666666" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="320" y1="24" x2="320" y2="48" stroke="#666666" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="33" y1="30" x2="317" y2="30" stroke="#000000" stroke-width="1.2"/>
+              <polyline points="38,27 32,30 38,33" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <polyline points="312,27 318,30 312,33" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <text x="175" y="21" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="bold" fill="#000000">20 m</text>
+              <!-- Đường gióng chấm & mũi tên x (m) bên phải -->
+              <line x1="320" y1="48" x2="342" y2="48" stroke="#666666" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="320" y1="174" x2="342" y2="174" stroke="#666666" stroke-width="1" stroke-dasharray="2 2"/>
+              <line x1="337" y1="51" x2="337" y2="171" stroke="#000000" stroke-width="1.2"/>
+              <polyline points="334,56 337,50 340,56" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <polyline points="334,166 337,172 340,166" fill="none" stroke="#000000" stroke-width="1.2"/>
+              <text x="342" y="114" font-family="Georgia, serif" font-size="12" font-style="italic" font-weight="bold" fill="#000000">x (m)</text>
+              <!-- Chấm điểm A, B, C, D, E -->
+              <circle cx="30" cy="48" r="2.5" fill="#000000"/>
+              <circle cx="320" cy="48" r="2.5" fill="#000000"/>
+              <circle cx="320" cy="174" r="2.5" fill="#000000"/>
+              <circle cx="30" cy="174" r="2.5" fill="#000000"/>
+              <circle cx="156" cy="174" r="2.5" fill="#000000"/>
+              <!-- Nhãn đỉnh & x (m) phía dưới -->
+              <g font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="13" fill="#000000">
+                <text x="12" y="44">A</text>
+                <text x="325" y="44">B</text>
+                <text x="325" y="188">C</text>
+                <text x="12" y="188">D</text>
+                <text x="151" y="193">E</text>
+                <text x="92" y="193" text-anchor="middle" font-size="12">x (m)</text>
+              </g>
+            </svg>
+          </div>
+          <strong>a)</strong> Hãy viết biểu thức thu gọn $P(x)$ theo biến $x$ và hằng số $\\pi$ biểu thị chu vi phần đất lát đá làm lối đi tham quan.<br/>
+          <strong>b)</strong> Biết rằng chu vi phần đất lát đá làm lối đi tham quan là $52,56\\text{ m}$. Hãy tính chiều rộng $x$ của mảnh đất (lấy $\\pi \\approx 3,14$).`,
+        solution: `
+          <p><strong>a)</strong> Phần đất lát đá được bao quanh bởi các đoạn $AB = 20\\text{ m}$, $BC = x\\text{ m}$, $CE = 20 - x\\text{ (m)}$ và cung tròn $AE$ có số đo $90^\\circ$, bán kính $x\\text{ (m)}$.</p>
+          <p>Chu vi phần đất lát đá làm lối đi tham quan là:</p>
+          $$P(x) = 20 + x + (20 - x) + \\frac{90}{180}\\pi x = 40 + \\frac{\\pi}{2}x\\text{ (m).}$$
+
+          <p class="mt-3"><strong>b)</strong> Theo đề bài, với $\\pi \\approx 3,14$, ta có $P(x) = 52,56$:</p>
+          $$40 + \\frac{3,14}{2}x = 52,56$$
+          $$1,57x = 12,56$$
+          $$x = 8 \\text{ (thỏa mãn } 0 < x < 10\\text{).}$$
+          <p>Vậy chiều rộng của mảnh đất là $8\\text{ m}$.</p>
+        `
+      },
+      {
+        id: 5,
+        title: 'Câu 5 • Giải bài toán bằng cách lập hệ phương trình',
+        question: 'Nhân dịp chào mừng năm học mới, một trường THCS dự định mua tổng cộng $50$ chiếc ba lô chống gù làm phần thưởng gồm hai loại: loại dành cho khối $6$ (giá niêm yết $300\\,000$ đồng/chiếc) và loại dành cho khối $9$ (giá niêm yết $400\\,000$ đồng/chiếc). Nhờ chương trình trợ giá, ba lô khối $6$ được giảm giá $10\\%$ và ba lô khối $9$ được giảm giá $15\\%$, nên nhà trường chỉ phải thanh toán tổng số tiền là $14\\,900\\,000$ đồng. Hỏi nhà trường đã mua bao nhiêu chiếc ba lô mỗi loại?',
+        solution: `
+          <p>Gọi $x, y$ lần lượt là số chiếc ba lô khối $6$ và số chiếc ba lô khối $9$ nhà trường đã mua ($x, y \\in \\mathbb{N}^*;\\; x, y < 50$).</p>
+          <p>Vì tổng số ba lô là $50$ chiếc nên ta có phương trình: $x + y = 50$ (1).</p>
+          <p>Giá mỗi ba lô khối $6$ sau khi giảm $10\\%$ là: $300\\,000 \\cdot (100\\% - 10\\%) = 270\\,000$ (đồng).</p>
+          <p>Giá mỗi ba lô khối $9$ sau khi giảm $15\\%$ là: $400\\,000 \\cdot (100\\% - 15\\%) = 340\\,000$ (đồng).</p>
+          <p>Vì tổng số tiền thanh toán là $14\\,900\\,000$ đồng nên ta có phương trình:</p>
+          $$270\\,000x + 340\\,000y = 14\\,900\\,000 \\Leftrightarrow 27x + 34y = 1490 \\quad (2)$$
+          <p>Từ (1) và (2), ta có hệ phương trình:</p>
+          $$\\begin{cases} x + y = 50 \\\\ 27x + 34y = 1490 \\end{cases} \\Leftrightarrow \\begin{cases} x = 50 - y \\\\ 27(50 - y) + 34y = 1490 \\end{cases} \\Leftrightarrow \\begin{cases} x = 30 \\\\ y = 20 \\end{cases} \\text{ (thỏa mãn).}$$
+          <p>Vậy nhà trường đã mua $30$ chiếc ba lô khối $6$ và $20$ chiếc ba lô khối $9$.</p>
+        `
+      },
+      {
+        id: 6,
+        title: 'Câu 6 • Hình học phẳng (Đường tròn & Tiếp tuyến)',
+        question: `Cho đường tròn $(O; R)$ có đường kính $AB$. Lấy điểm $M$ bất kì trên tiếp tuyến $Ax$ của đường tròn $(O)$ ($M \\ne A$). Từ $M$, kẻ tiếp tuyến thứ hai $MC$ với đường tròn $(O)$ ($C$ là tiếp điểm). Đoạn thẳng $OM$ cắt dây cung $AC$ tại điểm $H$.<br/>
+          <strong>a)</strong> Chứng minh bốn điểm $A, M, C, O$ cùng thuộc một đường tròn và chứng minh $OM \\perp AC$ tại $H$.<br/>
+          <strong>b)</strong> Đoạn thẳng $MB$ cắt đường tròn $(O)$ tại điểm thứ hai là $E$ ($E \\ne B$). Chứng minh tam giác $AEB$ vuông tại $E$ và chứng minh hệ thức $MH \\cdot MO = ME \\cdot MB$.<br/>
+          <strong>c)</strong> Kẻ đường kính $CD$ của đường tròn $(O)$. Chứng minh tứ giác $AHOD$ là hình thang vuông. Cho $AM = R\\sqrt{3}$, hãy tính diện tích tam giác $MHE$ theo $R$.`,
+        solution: `
+          <div class="my-3 flex justify-center">
+            <div class="bg-white border border-emerald-200 rounded-xl p-3">
+              <svg viewBox="0 0 300 220" class="w-72 sm:w-80 h-auto">
+                <!-- Hình học chuẩn mẫu: đường tròn xanh lá #008000, các đoạn xanh navy #00008b, góc vuông giả thiết xám nhạt, chấm đỏ viền đen -->
+                <!-- Đường tròn (O; R): O(120, 125), R = 58 -->
+                <circle cx="120" cy="125" r="58" fill="none" stroke="#008000" stroke-width="1.8"/>
+                <!-- Góc vuông giả thiết tại A(120, 67) và C(170.2, 154) -->
+                <polygon points="120,67 128.5,67 128.5,75.5 120,75.5" fill="#d1d5db" stroke="#334155" stroke-width="1"/>
+                <polygon points="170.2,154 162.8,149.75 167.05,142.35 174.45,146.6" fill="#d1d5db" stroke="#334155" stroke-width="1"/>
+                <!-- Các đoạn thẳng xanh navy đậm #00008b -->
+                <line x1="120" y1="67" x2="120" y2="183" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="69.8" y1="96" x2="170.2" y2="154" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="120" y1="67" x2="265" y2="67" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="220.5" y1="67" x2="170.2" y2="154" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="120" y1="125" x2="220.5" y2="67" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="120" y1="67" x2="170.2" y2="154" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="220.5" y1="67" x2="120" y2="183" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="120" y1="67" x2="177.4" y2="116.7" stroke="#00008b" stroke-width="1.35"/>
+                <line x1="120" y1="67" x2="69.8" y2="96" stroke="#00008b" stroke-width="1.45"/>
+                <line x1="145.1" y1="110.5" x2="177.4" y2="116.7" stroke="#00008b" stroke-width="1.35"/>
+                <!-- Chấm điểm đỏ viền đen (nhỏ gọn) -->
+                <g fill="#ef4444" stroke="#000000" stroke-width="0.6">
+                  <circle cx="120" cy="125" r="1.5"/>
+                  <circle cx="120" cy="67" r="1.5"/>
+                  <circle cx="120" cy="183" r="1.5"/>
+                  <circle cx="220.5" cy="67" r="1.5"/>
+                  <circle cx="170.2" cy="154" r="1.5"/>
+                  <circle cx="69.8" cy="96" r="1.5"/>
+                  <circle cx="145.1" cy="110.5" r="1.5"/>
+                  <circle cx="177.4" cy="116.7" r="1.5"/>
+                </g>
+                <!-- Tên điểm in nghiêng đen -->
+                <g font-family="Georgia, serif" font-style="italic" font-size="13" fill="#0f172a">
+                  <text x="104" y="135">O</text>
+                  <text x="116" y="57">A</text>
+                  <text x="116" y="200">B</text>
+                  <text x="217" y="57">M</text>
+                  <text x="266" y="62">x</text>
+                  <text x="176" y="165">C</text>
+                  <text x="53" y="98">D</text>
+                  <text x="135" y="106">H</text>
+                  <text x="184" y="120">E</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <p><strong>a)</strong> Gọi $I$ là trung điểm của đoạn thẳng $OM$.</p>
+          <p>Vì $MA, MC$ là hai tiếp tuyến của $(O)$ nên $MA \\perp OA$ ($\\widehat{MAO} = 90^\\circ$) và $MC \\perp OC$ ($\\widehat{MCO} = 90^\\circ$).</p>
+          <p>Xét $\\triangle MAO$ vuông tại $A$ có trung tuyến $IA$ ứng với cạnh huyền $OM$ nên $IA = IM = IO = \\dfrac{1}{2}OM$.</p>
+          <p>Xét $\\triangle MCO$ vuông tại $C$ có trung tuyến $IC$ ứng với cạnh huyền $OM$ nên $IC = IM = IO = \\dfrac{1}{2}OM$.</p>
+          <p>Suy ra $IA = IM = IC = IO$. Do đó bốn điểm $A, M, C, O$ cùng thuộc đường tròn đường kính $OM$.</p>
+          <p>Ta có: $OA = OC = R$ và $MA = MC$ (tính chất hai tiếp tuyến cắt nhau).</p>
+          <p>Suy ra $OM$ là đường trung trực của $AC$. Do đó $OM \\perp AC$ tại $H$ và $H$ là trung điểm của $AC$.</p>
+
+          <p class="mt-3"><strong>b)</strong> Xét $\\triangle AEB$ có đường trung tuyến $EO = \\dfrac{1}{2}AB\\; (= R)$ nên $\\triangle AEB$ vuông tại $E$, suy ra $AE \\perp MB$.</p>
+          <p>Xét $\\triangle MHA$ và $\\triangle MAO$ có $\\widehat{MHA} = \\widehat{MAO} = 90^\\circ$ và $\\widehat{AMO}$ chung nên $\\triangle MHA \\backsim \\triangle MAO$ (g.g).</p>
+          $$\\frac{MH}{MA} = \\frac{MA}{MO} \\Rightarrow MH \\cdot MO = MA^2 \\quad (1)$$
+          <p>Xét $\\triangle MEA$ và $\\triangle MAB$ có $\\widehat{MEA} = \\widehat{MAB} = 90^\\circ$ và $\\widehat{AMB}$ chung nên $\\triangle MEA \\backsim \\triangle MAB$ (g.g).</p>
+          $$\\frac{ME}{MA} = \\frac{MA}{MB} \\Rightarrow ME \\cdot MB = MA^2 \\quad (2)$$
+          <p>Từ (1) và (2), suy ra $MH \\cdot MO = ME \\cdot MB$.</p>
+
+          <p class="mt-3"><strong>c)</strong> Xét $\\triangle ACD$ có $H$ là trung điểm của $AC$ (câu a) và $O$ là trung điểm của $CD$ (vì $CD$ là đường kính). Nên $HO$ là đường trung bình của $\\triangle ACD$, suy ra $HO \\parallel AD$.</p>
+          <p>Do đó tứ giác $AHOD$ là hình thang. Mà $\\widehat{AHO} = 90^\\circ$ ($OM \\perp AC$) nên tứ giác $AHOD$ là hình thang vuông.</p>
+          <p>Khi $AM = R\\sqrt{3}$, áp dụng định lí Pythagore cho $\\triangle MAO$ vuông tại $A$ và $\\triangle MAB$ vuông tại $A$:</p>
+          $$MO = \\sqrt{OA^2 + AM^2} = \\sqrt{R^2 + 3R^2} = 2R, \\qquad MB = \\sqrt{AB^2 + AM^2} = \\sqrt{4R^2 + 3R^2} = R\\sqrt{7}.$$
+          <p>Từ hệ thức (1) ở câu b, ta có $MH = \\dfrac{MA^2}{MO} = \\dfrac{3R^2}{2R} = \\dfrac{3R}{2}$.</p>
+          <p>Từ $MH \\cdot MO = ME \\cdot MB \\Rightarrow \\dfrac{MH}{MB} = \\dfrac{ME}{MO}$. Xét $\\triangle MHE$ và $\\triangle MBO$ có $\\dfrac{MH}{MB} = \\dfrac{ME}{MO}$ và $\\widehat{BMO}$ chung nên $\\triangle MHE \\backsim \\triangle MBO$ (c.g.c) với tỉ số đồng dạng $k = \\dfrac{MH}{MB} = \\dfrac{3R/2}{R\\sqrt{7}} = \\dfrac{3}{2\\sqrt{7}}$.</p>
+          <p>Vì $MA \\perp OB$ nên diện tích tam giác $MBO$ là $S_{\\triangle MBO} = \\dfrac{1}{2} \\cdot OB \\cdot MA = \\dfrac{1}{2} \\cdot R \\cdot R\\sqrt{3} = \\dfrac{R^2\\sqrt{3}}{2}$.</p>
+          <p>Do tỉ số diện tích của hai tam giác đồng dạng bằng bình phương tỉ số đồng dạng nên:</p>
+          $$S_{\\triangle MHE} = k^2 \\cdot S_{\\triangle MBO} = \\left(\\frac{3}{2\\sqrt{7}}\\right)^2 \\cdot \\frac{R^2\\sqrt{3}}{2} = \\frac{9}{28} \\cdot \\frac{R^2\\sqrt{3}}{2} = \\frac{9\\sqrt{3}}{56}R^2.$$
+        `
+      }
+    ];
+
+    // ==================== ĐỀ SỐ 02 - TOÁN 9 KNTT (6 CÂU TỰ LUẬN) ====================
+    const QUESTIONS_DE2 = [
+      {
+        id: 1,
+        title: 'Câu 1 • Thực hiện phép tính căn thức',
+        question: 'Thực hiện phép tính: $$B = \\sqrt{(2\\sqrt{2} - 3)^2} + \\frac{\\sqrt{14} - \\sqrt{2}}{\\sqrt{7} - 1} - \\frac{4}{\\sqrt{2} + 1} + \\sqrt{8}$$',
+        solution: `
+          $$\\begin{aligned}
+          B &= \\sqrt{(2\\sqrt{2} - 3)^2} + \\frac{\\sqrt{14} - \\sqrt{2}}{\\sqrt{7} - 1} - \\frac{4}{\\sqrt{2} + 1} + \\sqrt{8} \\\\[6pt]
+            &= |2\\sqrt{2} - 3| + \\frac{\\sqrt{2}(\\sqrt{7} - 1)}{\\sqrt{7} - 1} - \\frac{4(\\sqrt{2} - 1)}{1} + \\sqrt{2^2 \\cdot 2} \\\\[6pt]
+            &= (3 - 2\\sqrt{2}) + \\sqrt{2} - 4(\\sqrt{2} - 1) + 2\\sqrt{2} \\\\[6pt]
+            &= 3 - 2\\sqrt{2} + \\sqrt{2} - 4\\sqrt{2} + 4 + 2\\sqrt{2} \\\\[6pt]
+            &= 7 - 3\\sqrt{2}
+          \\end{aligned}$$
+        `
+      },
+      {
+        id: 2,
+        title: 'Câu 2 • Phương trình & Bất phương trình',
+        question: `Giải các phương trình và bất phương trình sau:<br/>
+          <strong>a)</strong> $(2x - 3)(x + 5) - (2x - 3)(3x - 1) = 0$<br/>
+          <strong>b)</strong> $\\dfrac{2}{x - 3} + \\dfrac{3}{x + 2} = \\dfrac{3x + 11}{(x - 3)(x + 2)}$<br/>
+          <strong>c)</strong> $\\dfrac{x + 1}{5} - \\dfrac{3x - 2}{2} \\ge \\dfrac{7 - 2x}{10}$`,
+        solution: `
+          <p><strong>a)</strong> $(2x - 3)(x + 5) - (2x - 3)(3x - 1) = 0$</p>
+          $$(2x - 3)[(x + 5) - (3x - 1)] = 0$$
+          $$(2x - 3)(-2x + 6) = 0$$
+          <p>Suy ra $2x - 3 = 0$ hoặc $-2x + 6 = 0$, do đó $x = \\dfrac{3}{2}$ hoặc $x = 3$.</p>
+          <p>Vậy phương trình có hai nghiệm là $x = \\dfrac{3}{2}$ và $x = 3$.</p>
+
+          <p class="mt-3"><strong>b)</strong> $\\dfrac{2}{x - 3} + \\dfrac{3}{x + 2} = \\dfrac{3x + 11}{(x - 3)(x + 2)}$</p>
+          <p>Điều kiện xác định: $x \\ne 3$ và $x \\ne -2$.</p>
+          <p>Quy đồng mẫu thức và khử mẫu hai vế, ta được:</p>
+          $$2(x + 2) + 3(x - 3) = 3x + 11$$
+          $$2x + 4 + 3x - 9 = 3x + 11$$
+          $$2x = 16$$
+          $$x = 8 \\text{ (thỏa mãn điều kiện xác định).}$$
+          <p>Vậy phương trình có nghiệm là $x = 8$.</p>
+
+          <p class="mt-3"><strong>c)</strong> $\\dfrac{x + 1}{5} - \\dfrac{3x - 2}{2} \\ge \\dfrac{7 - 2x}{10}$</p>
+          <p>Nhân hai vế của bất phương trình với $10 > 0$, ta được:</p>
+          $$2(x + 1) - 5(3x - 2) \\ge 7 - 2x$$
+          $$2x + 2 - 15x + 10 \\ge 7 - 2x$$
+          $$-11x \\ge -5$$
+          $$x \\le \\frac{5}{11}$$
+          <p>Vậy nghiệm của bất phương trình là $x \\le \\dfrac{5}{11}$.</p>
+        `
+      },
+      {
+        id: 3,
+        title: 'Câu 3 • Ứng dụng tỉ số lượng giác góc nhọn',
+        question: `Một thiết bị bay không người lái (drone) giám sát giao thông tại TP.HCM đang bay ổn định ở độ cao $h = 120\\text{ m}$ so với mặt đất bằng phẳng (điểm $H$ là hình chiếu vuông góc của drone trên mặt đất). Tại điểm $C$ trên mặt đất, người điều khiển nhìn thấy drone dưới góc nâng $42^\\circ$. Cùng lúc đó, tại điểm $D$ trên tuyến đường ($C, D, H$ thẳng hàng và $C, D$ nằm cùng phía so với $H$), một cảnh sát giao thông nhìn thấy drone dưới góc nâng $30^\\circ$.
+          <div class="mt-3 flex justify-center">
+            <svg viewBox="0 0 380 215" class="w-full max-w-sm h-auto bg-white border border-slate-200 rounded-xl p-2">
+              <!-- Hình 3.png: Drone A, góc nâng 42 độ xanh dương tại C và 30 độ xanh lá tại D -->
+              <!-- Đường mặt đất đen đậm -->
+              <line x1="16" y1="180" x2="370" y2="180" stroke="#000000" stroke-width="2"/>
+              <!-- Đường cao AH nét đứt đen -->
+              <line x1="56" y1="36" x2="56" y2="180" stroke="#000000" stroke-width="1.8" stroke-dasharray="5 3"/>
+              <!-- Hai tia nhìn AC (xanh dương) và AD (xanh lá đậm) -->
+              <line x1="56" y1="36" x2="222" y2="180" stroke="#0000ff" stroke-width="2"/>
+              <line x1="56" y1="36" x2="316" y2="180" stroke="#007700" stroke-width="2"/>
+              <!-- Cung góc 42 độ màu xanh dương tại C -->
+              <path d="M 191,180 A 31,31 0 0,1 198.6,159.7" fill="none" stroke="#0000ff" stroke-width="1.6"/>
+              <text x="165" y="173" font-size="15.5" font-weight="bold" fill="#0000ff">42 °</text>
+              <!-- Cung góc 30 độ màu xanh lá đậm tại D -->
+              <path d="M 276,180 A 40,40 0 0,1 281.4,160.0" fill="none" stroke="#007700" stroke-width="1.6"/>
+              <text x="247" y="173" font-size="15.5" font-weight="bold" fill="#007700">30 °</text>
+              <!-- Biểu tượng Drone hình vuông đỏ viền đen tại A -->
+              <rect x="51.5" y="31.5" width="9" height="9" fill="#ff0000" stroke="#000000" stroke-width="1.3"/>
+              <text x="45" y="23" font-size="12" font-weight="bold" fill="#ff0000">A (Drone)</text>
+              <!-- Chữ h = 120 m đen đậm đè ngang giữa AH y hình 3.png -->
+              <text x="6" y="112" font-size="16" font-weight="bold" fill="#000000">h = 120 m</text>
+              <!-- Chấm đen tại H, C, D -->
+              <circle cx="56" cy="180" r="2.6" fill="#000000"/>
+              <circle cx="222" cy="180" r="2.6" fill="#000000"/>
+              <circle cx="316" cy="180" r="2.6" fill="#000000"/>
+              <!-- Nhãn H, C (Điều khiển), D (Cảnh sát) -->
+              <text x="49" y="196" font-size="12" font-weight="bold" fill="#000000">H</text>
+              <text x="222" y="196" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#000000">C</text>
+              <text x="222" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#000000">(Điều khiển)</text>
+              <text x="316" y="196" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#000000">D</text>
+              <text x="316" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#000000">(Cảnh sát)</text>
+            </svg>
+          </div>
+          <strong>a)</strong> Tính khoảng cách từ mắt người điều khiển tại điểm $C$ đến vị trí drone trên không (làm tròn đến hàng đơn vị, bỏ qua chiều cao hai người quan sát).<br/>
+          <strong>b)</strong> Tính khoảng cách $CD$ giữa người điều khiển và cảnh sát giao thông trên mặt đất (làm tròn đến hàng đơn vị).`,
+        solution: `
+          <p><strong>a)</strong> Xét $\\triangle AHC$ vuông tại $H$ ($AH = 120\\text{ m}, \\widehat{ACH} = 42^\\circ$), ta có:</p>
+          $$\\sin 42^\\circ = \\frac{AH}{AC} \\Rightarrow AC = \\frac{120}{\\sin 42^\\circ} \\approx 179,34 \\approx 179\\text{ (m).}$$
+          <p>Vậy khoảng cách từ mắt người điều khiển đến vị trí drone khoảng $179\\text{ m}$.</p>
+
+          <p class="mt-3"><strong>b)</strong> Xét $\\triangle AHC$ vuông tại $H$, ta có: $HC = \\dfrac{AH}{\\tan 42^\\circ} = \\dfrac{120}{\\tan 42^\\circ}\\text{ (m)}$.</p>
+          <p>Xét $\\triangle AHD$ vuông tại $H$, ta có: $HD = \\dfrac{AH}{\\tan 30^\\circ} = 120\\sqrt{3}\\text{ (m)}$.</p>
+          <p>Vì $C, D$ nằm cùng phía so với $H$ và $HC < HD$ nên $C$ nằm giữa $H$ và $D$. Khoảng cách $CD$ là:</p>
+          $$CD = HD - HC = 120\\sqrt{3} - \\frac{120}{\\tan 42^\\circ} \\approx 75\\text{ (m).}$$
+        `
+      },
+      {
+        id: 4,
+        title: 'Câu 4 • Thực tế diện tích hình tròn',
+        question: `Một sân khấu nghệ thuật ngoài trời có dạng hình vuông với độ dài cạnh là $x\\text{ (m)}$ ($x > 6$). Ở chính giữa sân khấu người ta lắp đặt một bục xoay nghệ thuật hình tròn có bán kính cố định $r = 3\\text{ m}$. Toàn bộ phần diện tích sàn còn lại của sân khấu được trải thảm nhung chống trượt.
+          <div class="mt-3 flex justify-center">
+            <svg viewBox="0 0 265 255" class="w-60 sm:w-64 h-auto bg-white border border-slate-200 rounded-xl p-2">
+              <!-- Hình 4.png: Sân khấu hình vuông + bục xoay chấm tròn xanh ngọc + chữ đỏ SÀN TRẢI THẢM NHUNG -->
+              <defs>
+                <pattern id="h4_dots" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="4" cy="4" r="1.2" fill="#1d8a7a"/>
+                </pattern>
+              </defs>
+              <!-- Mũi tên 2 đầu x (m) phía trên -->
+              <text x="111" y="18" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">x (m)</text>
+              <line x1="16" y1="26" x2="206" y2="26" stroke="#000000" stroke-width="1.4"/>
+              <polyline points="21,23 15,26 21,29" fill="none" stroke="#000000" stroke-width="1.4"/>
+              <polyline points="201,23 207,26 201,29" fill="none" stroke="#000000" stroke-width="1.4"/>
+              <!-- Mũi tên 2 đầu x (m) bên phải -->
+              <line x1="219" y1="39" x2="219" y2="235" stroke="#000000" stroke-width="1.4"/>
+              <polyline points="216,44 219,38 222,44" fill="none" stroke="#000000" stroke-width="1.4"/>
+              <polyline points="216,230 219,236 222,230" fill="none" stroke="#000000" stroke-width="1.4"/>
+              <text x="225" y="141" font-size="13.5" font-weight="bold" fill="#000000">x (m)</text>
+              <!-- Sân khấu hình vuông nền trắng viền đen dày -->
+              <rect x="12" y="36" width="198" height="202" fill="#ffffff" stroke="#000000" stroke-width="2.2"/>
+              <!-- Bục xoay tròn chấm bi xanh ngọc -->
+              <circle cx="111" cy="137" r="53" fill="url(#h4_dots)" stroke="#1d8a7a" stroke-width="2.2"/>
+              <rect x="85" y="125" width="52" height="24" fill="#ffffff" fill-opacity="0.92"/>
+              <text x="111" y="135" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f6b5e">BỤC XOAY</text>
+              <text x="111" y="146" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#0f6b5e">TRÒN</text>
+              <!-- Chữ đỏ đậm SÀN TRẢI THẢM NHUNG ở phía dưới -->
+              <text x="111" y="212" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b00000">SÀN TRẢI THẢM NHUNG</text>
+            </svg>
+          </div>
+          <strong>a)</strong> Viết biểu thức thu gọn $S(x)$ theo biến $x$ và hằng số $\\pi$ biểu thị diện tích sàn sân khấu được trải thảm nhung.<br/>
+          <strong>b)</strong> Biết diện tích sàn trải thảm nhung là $115,74\\text{ m}^2$. Hãy tính độ dài cạnh $x$ của sân khấu (lấy $\\pi \\approx 3,14$).`,
+        solution: `
+          <p><strong>a)</strong> Diện tích sàn sân khấu được trải thảm nhung là:</p>
+          $$S(x) = x^2 - \\pi \\cdot 3^2 = x^2 - 9\\pi\\text{ (m}^2\\text{).}$$
+
+          <p class="mt-3"><strong>b)</strong> Theo đề bài, với $\\pi \\approx 3,14$, ta có $S(x) = 115,74$:</p>
+          $$x^2 - 9 \\cdot 3,14 = 115,74$$
+          $$x^2 - 28,26 = 115,74$$
+          $$x^2 = 144$$
+          <p>Vì $x > 6$ nên $x = \\sqrt{144} = 12$ (thỏa mãn).</p>
+          <p>Vậy độ dài cạnh của sân khấu là $12\\text{ m}$.</p>
+        `
+      },
+      {
+        id: 5,
+        title: 'Câu 5 • Toán chuyển động (Lập phương trình)',
+        question: 'Một người đi xe máy từ $A$ đến $B$ trên quãng đường dài $60\\text{ km}$. Lúc về, người đó đi theo con đường khác dài $72\\text{ km}$ và tăng vận tốc thêm $8\\text{ km/h}$ so với lúc đi nên thời gian đi và thời gian về bằng nhau. Tính vận tốc lúc đi của người đó.',
+        solution: `
+          <p>Gọi $x\\text{ (km/h)}$ là vận tốc lúc đi của người đó (điều kiện: $x > 0$).</p>
+          <p>Vận tốc lúc về của người đó là $x + 8\\text{ (km/h)}$.</p>
+          <p>Thời gian lúc đi là $\\dfrac{60}{x}$ (giờ) và thời gian lúc về là $\\dfrac{72}{x + 8}$ (giờ).</p>
+          <p>Vì thời gian đi và thời gian về bằng nhau nên ta có phương trình:</p>
+          $$\\frac{60}{x} = \\frac{72}{x + 8}$$
+          $$60(x + 8) = 72x$$
+          $$60x + 480 = 72x$$
+          $$12x = 480$$
+          $$x = 40 \\text{ (thỏa mãn điều kiện).}$$
+          <p>Vậy vận tốc lúc đi của người đó là $40\\text{ km/h}$.</p>
+        `
+      },
+      {
+        id: 6,
+        title: 'Câu 6 • Hình học phẳng (Nửa đường tròn & Hình viên phân)',
+        question: `Cho nửa đường tròn tâm $O$ đường kính $AB = 2R$. Trên cùng một nửa mặt phẳng bờ chứa đường kính $AB$, vẽ hai tiếp tuyến song song $Ax$ và $By$ với nửa đường tròn. Lấy điểm $M$ bất kì thuộc nửa đường tròn ($M \\ne A$ và $M \\ne B$). Tiếp tuyến tại $M$ của nửa đường tròn cắt $Ax$ tại $C$ và cắt $By$ tại $D$.<br/>
+          <strong>a)</strong> Chứng minh bốn điểm $A, C, M, O$ cùng thuộc một đường tròn và chứng minh $\\triangle COD$ vuông tại $O$.<br/>
+          <strong>b)</strong> Chứng minh $CD = AC + BD$.<br/>
+          <strong>c)</strong> Cho biết góc nhọn $\\widehat{MAB} = 60^\\circ$. Hãy tính diện tích hình thang vuông $ABDC$ theo bán kính $R$ và tính diện tích hình viên phân giới hạn bởi cung nhỏ $MB$ và dây cung $MB$ của $(O)$.`,
+        solution: `
+          <div class="my-3 flex justify-center">
+            <div class="bg-white border border-emerald-200 rounded-xl p-3">
+              <svg viewBox="0 0 320 215" class="w-72 sm:w-80 h-auto">
+                <!-- Hình học chuẩn mẫu: nửa đường tròn xanh lá #008000, các đoạn xanh navy #00008b, góc vuông giả thiết xám nhạt, chấm đỏ viền đen -->
+                <!-- Nửa đường tròn O(160,185), R=76: A(84,185), B(236,185), M(122,119.2), C(84,141.1), D(236,53.4) -->
+                <path d="M 84,185 A 76,76 0 0,1 236,185" fill="none" stroke="#008000" stroke-width="1.8"/>
+                <!-- Góc vuông giả thiết tại A, B, M -->
+                <polygon points="84,185 92.5,185 92.5,176.5 84,176.5" fill="#d1d5db" stroke="#334155" stroke-width="1"/>
+                <polygon points="236,185 227.5,185 227.5,176.5 236,176.5" fill="#d1d5db" stroke="#334155" stroke-width="1"/>
+                <polygon points="122,119.2 126.5,127.0 134.3,122.5 129.8,114.7" fill="#d1d5db" stroke="#334155" stroke-width="1"/>
+                <!-- Các đoạn thẳng xanh navy đậm #00008b -->
+                <line x1="84" y1="185" x2="236" y2="185" stroke="#00008b" stroke-width="1.6"/>
+                <line x1="84" y1="185" x2="84" y2="25" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="236" y1="185" x2="236" y2="20" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="84" y1="141.1" x2="236" y2="53.4" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="160" y1="185" x2="84" y2="141.1" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="160" y1="185" x2="236" y2="53.4" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="160" y1="185" x2="122" y2="119.2" stroke="#00008b" stroke-width="1.4"/>
+                <line x1="84" y1="185" x2="122" y2="119.2" stroke="#00008b" stroke-width="1.35"/>
+                <line x1="122" y1="119.2" x2="236" y2="185" stroke="#00008b" stroke-width="1.45"/>
+                <!-- Chấm điểm đỏ viền đen (nhỏ gọn) -->
+                <g fill="#ef4444" stroke="#000000" stroke-width="0.6">
+                  <circle cx="160" cy="185" r="1.5"/>
+                  <circle cx="84" cy="185" r="1.5"/>
+                  <circle cx="236" cy="185" r="1.5"/>
+                  <circle cx="122" cy="119.2" r="1.5"/>
+                  <circle cx="84" cy="141.1" r="1.5"/>
+                  <circle cx="236" cy="53.4" r="1.5"/>
+                </g>
+                <!-- Tên điểm in nghiêng đen -->
+                <g font-family="Georgia, serif" font-style="italic" font-size="13" fill="#0f172a">
+                  <text x="155" y="203">O</text>
+                  <text x="72" y="201">A</text>
+                  <text x="234" y="201">B</text>
+                  <text x="68" y="144">C</text>
+                  <text x="243" y="57">D</text>
+                  <text x="112" y="110">M</text>
+                  <text x="71" y="28">x</text>
+                  <text x="242" y="24">y</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <p><strong>a)</strong> Gọi $I$ là trung điểm của đoạn thẳng $OC$.</p>
+          <p>Vì $CA, CM$ là tiếp tuyến của $(O)$ nên $CA \\perp OA$ ($\\widehat{CAO} = 90^\\circ$) và $CM \\perp OM$ ($\\widehat{CMO} = 90^\\circ$).</p>
+          <p>Trong hai tam giác vuông $\\triangle CAO$ và $\\triangle CMO$ có chung cạnh huyền $OC$, các đường trung tuyến ứng với cạnh huyền thỏa mãn $IA = IM = IO = IC = \\dfrac{1}{2}OC$.</p>
+          <p>Vậy bốn điểm $A, C, M, O$ cùng thuộc đường tròn đường kính $OC$.</p>
+          <p>Theo tính chất hai tiếp tuyến cắt nhau, $OC$ là tia phân giác của $\\widehat{AOM}$ và $OD$ là tia phân giác của $\\widehat{BOM}$.</p>
+          <p>Vì $\\widehat{AOM}$ và $\\widehat{BOM}$ là hai góc kề bù nên hai tia phân giác của chúng vuông góc với nhau, suy ra $\\widehat{COD} = 90^\\circ$. Vậy $\\triangle COD$ vuông tại $O$.</p>
+
+          <p class="mt-3"><strong>b)</strong> Theo tính chất hai tiếp tuyến cắt nhau, ta có $CM = AC$ và $DM = BD$.</p>
+          <p>Vì $M$ nằm giữa $C$ và $D$ nên $CD = CM + MD = AC + BD$.</p>
+
+          <p class="mt-3"><strong>c)</strong> Xét $\\triangle OAM$ có $OA = OM = R$ và $\\widehat{MAB} = 60^\\circ$ nên $\\triangle OAM$ là tam giác đều.</p>
+          <p>Suy ra $\\widehat{AOM} = 60^\\circ$ và $\\widehat{BOM} = 180^\\circ - 60^\\circ = 120^\\circ$.</p>
+          <p>Do đó $\\widehat{AOC} = \\dfrac{1}{2}\\widehat{AOM} = 30^\\circ$ và $\\widehat{BOD} = \\dfrac{1}{2}\\widehat{BOM} = 60^\\circ$.</p>
+          <p>Xét $\\triangle OAC$ vuông tại $A$, ta có: $AC = OA \\cdot \\tan 30^\\circ = \\dfrac{R\\sqrt{3}}{3}$.</p>
+          <p>Xét $\\triangle OBD$ vuông tại $B$, ta có: $BD = OB \\cdot \\tan 60^\\circ = R\\sqrt{3}$.</p>
+          <p>Vì $AC \\parallel BD$ (cùng vuông góc với $AB$) và $\\widehat{A} = \\widehat{B} = 90^\\circ$ nên $ABDC$ là hình thang vuông có chiều cao $AB = 2R$:</p>
+          $$S_{ABDC} = \\frac{(AC + BD) \\cdot AB}{2} = \\frac{\\left(\\dfrac{R\\sqrt{3}}{3} + R\\sqrt{3}\\right) \\cdot 2R}{2} = \\frac{4\\sqrt{3}}{3}R^2.$$
+          <p>Cung nhỏ $MB$ có số đo bằng $\\widehat{MOB} = 120^\\circ$, nên diện tích hình quạt tròn $OMB$ là:</p>
+          $$S_{\\text{quạt}} = \\frac{120}{360}\\pi R^2 = \\frac{\\pi R^2}{3}.$$
+          <p>Kẻ $OK \\perp MB$ ($K \\in MB$). Vì $\\triangle OMB$ cân tại $O$ nên $OK$ đồng thời là phân giác và trung tuyến, suy ra $\\widehat{MOK} = 60^\\circ$.</p>
+          <p>Xét $\\triangle OKM$ vuông tại $K$: $OK = R\\cos 60^\\circ = \\dfrac{R}{2}$ và $MK = R\\sin 60^\\circ = \\dfrac{R\\sqrt{3}}{2}$, suy ra $MB = 2MK = R\\sqrt{3}$.</p>
+          <p>Diện tích $\\triangle OMB$ là: $S_{\\triangle OMB} = \\dfrac{1}{2} \\cdot OK \\cdot MB = \\dfrac{1}{2} \\cdot \\dfrac{R}{2} \\cdot R\\sqrt{3} = \\dfrac{R^2\\sqrt{3}}{4}$.</p>
+          <p>Vậy diện tích hình viên phân giới hạn bởi cung nhỏ $MB$ và dây cung $MB$ là:</p>
+          $$S_{\\text{viên phân}} = S_{\\text{quạt}} - S_{\\triangle OMB} = \\frac{\\pi R^2}{3} - \\frac{R^2\\sqrt{3}}{4} = \\frac{4\\pi - 3\\sqrt{3}}{12}R^2.$$
+        `
+      }
+    ];
+
+    // ==================== ĐỀ SỐ 03 - TOÁN 9 KNTT (6 CÂU TỰ LUẬN) ====================
+    const QUESTIONS_DE3 = [
+      {
+        id: 1,
+        title: 'Câu 1 • Thực hiện phép tính căn thức',
+        question: 'Thực hiện phép tính: $$C = \\sqrt{(2\\sqrt{2} - 3)^2} + \\frac{\\sqrt{10} - \\sqrt{2}}{\\sqrt{5} - 1} - \\frac{2}{\\sqrt{2} + 1} + 2\\sqrt{2}(1 - \\sqrt{2})$$',
+        solution: `
+          $$\\begin{aligned}
+          C &= \\sqrt{(2\\sqrt{2} - 3)^2} + \\frac{\\sqrt{10} - \\sqrt{2}}{\\sqrt{5} - 1} - \\frac{2}{\\sqrt{2} + 1} + 2\\sqrt{2}(1 - \\sqrt{2}) \\\\[6pt]
+            &= |2\\sqrt{2} - 3| + \\frac{\\sqrt{2}(\\sqrt{5} - 1)}{\\sqrt{5} - 1} - \\frac{2(\\sqrt{2} - 1)}{1} + 2\\sqrt{2} - 4 \\\\[6pt]
+            &= (3 - 2\\sqrt{2}) + \\sqrt{2} - 2(\\sqrt{2} - 1) + 2\\sqrt{2} - 4 \\\\[6pt]
+            &= 3 - 2\\sqrt{2} + \\sqrt{2} - 2\\sqrt{2} + 2 + 2\\sqrt{2} - 4 \\\\[6pt]
+            &= 1 - \\sqrt{2}
+          \\end{aligned}$$
+        `
+      },
+      {
+        id: 2,
+        title: 'Câu 2 • Phương trình & Bất phương trình',
+        question: `Giải các phương trình và bất phương trình sau:<br/>
+          <strong>a)</strong> $x^2 - 9 + (x - 3)(2x + 1) = 0$<br/>
+          <strong>b)</strong> $\\dfrac{2}{x - 3} + \\dfrac{3}{x + 1} = \\dfrac{4x + 3}{(x - 3)(x + 1)}$<br/>
+          <strong>c)</strong> $3(2x - 1) - 4(x + 2) \\le 5 - x$`,
+        solution: `
+          <p><strong>a)</strong> $x^2 - 9 + (x - 3)(2x + 1) = 0$</p>
+          $$(x - 3)(x + 3) + (x - 3)(2x + 1) = 0$$
+          $$(x - 3)(3x + 4) = 0$$
+          <p>Suy ra $x - 3 = 0$ hoặc $3x + 4 = 0$, do đó $x = 3$ hoặc $x = -\\dfrac{4}{3}$.</p>
+          <p>Vậy phương trình có hai nghiệm là $x = 3$ và $x = -\\dfrac{4}{3}$.</p>
+
+          <p class="mt-3"><strong>b)</strong> $\\dfrac{2}{x - 3} + \\dfrac{3}{x + 1} = \\dfrac{4x + 3}{(x - 3)(x + 1)}$</p>
+          <p>Điều kiện xác định: $x \\ne 3$ và $x \\ne -1$.</p>
+          <p>Quy đồng mẫu thức và khử mẫu hai vế, ta được:</p>
+          $$2(x + 1) + 3(x - 3) = 4x + 3$$
+          $$2x + 2 + 3x - 9 = 4x + 3$$
+          $$x = 10 \\text{ (thỏa mãn điều kiện xác định).}$$
+          <p>Vậy phương trình có nghiệm là $x = 10$.</p>
+
+          <p class="mt-3"><strong>c)</strong> $3(2x - 1) - 4(x + 2) \\le 5 - x$</p>
+          $$6x - 3 - 4x - 8 \\le 5 - x$$
+          $$2x - 11 \\le 5 - x$$
+          $$3x \\le 16$$
+          $$x \\le \\frac{16}{3}$$
+          <p>Vậy nghiệm của bất phương trình là $x \\le \\dfrac{16}{3}$.</p>
+        `
+      },
+      {
+        id: 3,
+        title: 'Câu 3 • Ứng dụng tỉ số lượng giác (Góc hạ)',
+        question: `Một ngọn hải đăng được xây dựng trên một hòn đảo nhỏ có chiều cao thẳng đứng $AB = 48\\text{ m}$ ($AB \\perp$ mặt nước biển tại $B$). Từ đỉnh ngọn hải đăng tại vị trí $A$, người canh gác quan sát thấy hai chiếc ca-nô $C$ và $D$ đang neo đậu trên mặt biển theo cùng một hướng với các góc hạ lần lượt là $35^\\circ$ và $22^\\circ$ so với phương ngang $Ax$ ($Ax \\parallel BD$, biết ba điểm $B, C, D$ thẳng hàng).
+          <div class="mt-3 flex justify-center">
+            <svg viewBox="0 0 380 215" class="w-full max-w-sm h-auto bg-white border border-slate-200 rounded-xl p-2">
+              <!-- Hình 5.png: Hải đăng AB tím đậm, tia AC đứt hồng đậm (2 cung), tia AD chấm gạch xanh trời (1 cung) -->
+              <!-- Đường mặt biển màu xanh dương đậm -->
+              <line x1="12" y1="162" x2="364" y2="162" stroke="#3b4ce2" stroke-width="2.4"/>
+              <!-- Ngọn hải đăng AB màu tím đậm rất dày -->
+              <line x1="48" y1="26" x2="48" y2="162" stroke="#2b0099" stroke-width="4"/>
+              <!-- Tia ngang Ax nét chấm -->
+              <line x1="48" y1="26" x2="182" y2="26" stroke="#526075" stroke-width="1.5" stroke-dasharray="2 3"/>
+              <!-- Cung đôi góc hạ màu hồng đậm (xAC) -->
+              <path d="M 86,26 A 38,38 0 0,1 78.6,48.6" fill="none" stroke="#ee0088" stroke-width="1.7"/>
+              <path d="M 91,26 A 43,43 0 0,1 82.6,51.6" fill="none" stroke="#ee0088" stroke-width="1.7"/>
+              <!-- Cung đơn góc hạ màu xanh da trời (xAD) -->
+              <path d="M 103,26 A 55,55 0 0,1 98.7,47.4" fill="none" stroke="#28b8e5" stroke-width="1.7"/>
+              <!-- Tia nhìn AC nét đứt màu hồng đậm -->
+              <line x1="48" y1="26" x2="202" y2="162" stroke="#ee0088" stroke-width="2.2" stroke-dasharray="7 4"/>
+              <!-- Tia nhìn AD nét chấm gạch màu xanh da trời -->
+              <line x1="48" y1="26" x2="314" y2="162" stroke="#28b8e5" stroke-width="2.2" stroke-dasharray="9 4 2 4"/>
+              <!-- Chấm điểm A, B đen; C tím hồng; D xanh ngọc -->
+              <circle cx="48" cy="26" r="3.4" fill="#000000"/>
+              <circle cx="48" cy="162" r="3.4" fill="#000000"/>
+              <circle cx="202" cy="162" r="3.6" fill="#cc00bb"/>
+              <circle cx="314" cy="162" r="3.6" fill="#00bbbb"/>
+              <!-- Nhãn y hệt hình 5.png -->
+              <text x="36" y="21" font-size="13.5" font-weight="bold" fill="#000000">A</text>
+              <text x="187" y="29" font-size="13.5" font-weight="bold" fill="#000000">x</text>
+              <text x="34" y="94" transform="rotate(-90 34 94)" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">48 m</text>
+              <text x="37" y="177" font-size="13.5" font-weight="bold" fill="#000000">B</text>
+              <text x="202" y="182" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">C</text>
+              <text x="202" y="199" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">(Ca-nô 1)</text>
+              <text x="314" y="182" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">D</text>
+              <text x="314" y="199" text-anchor="middle" font-size="13" font-weight="bold" fill="#000000">(Ca-nô 2)</text>
+            </svg>
+          </div>
+          <strong>a)</strong> Tính khoảng cách từ đỉnh hải đăng $A$ đến chiếc ca-nô $C$ (độ dài $AC$, làm tròn đến chữ số thập phân thứ nhất).<br/>
+          <strong>b)</strong> Tính khoảng cách $CD$ giữa hai chiếc ca-nô trên mặt biển (làm tròn đến chữ số thập phân thứ nhất).`,
+        solution: `
+          <p>Vì $Ax \\parallel BD$ nên theo tính chất hai góc so le trong, ta có $\\widehat{ACB} = \\widehat{xAC} = 35^\\circ$ và $\\widehat{ADB} = \\widehat{xAD} = 22^\\circ$.</p>
+          <p><strong>a)</strong> Xét $\\triangle ABC$ vuông tại $B$ ($AB = 48\\text{ m}$), ta có:</p>
+          $$\\sin 35^\\circ = \\frac{AB}{AC} \\Rightarrow AC = \\frac{48}{\\sin 35^\\circ} \\approx 83,69 \\approx 83,7\\text{ (m).}$$
+          <p>Vậy khoảng cách từ đỉnh hải đăng $A$ đến chiếc ca-nô $C$ khoảng $83,7\\text{ m}$.</p>
+
+          <p class="mt-3"><strong>b)</strong> Xét $\\triangle ABC$ vuông tại $B$, ta có: $BC = \\dfrac{AB}{\\tan 35^\\circ} = \\dfrac{48}{\\tan 35^\\circ}\\text{ (m)}$.</p>
+          <p>Xét $\\triangle ABD$ vuông tại $B$, ta có: $BD = \\dfrac{AB}{\\tan 22^\\circ} = \\dfrac{48}{\\tan 22^\\circ}\\text{ (m)}$.</p>
+          <p>Vì $C$ nằm giữa $B$ và $D$ nên khoảng cách giữa hai chiếc ca-nô là:</p>
+          $$CD = BD - BC = \\frac{48}{\\tan 22^\\circ} - \\frac{48}{\\tan 35^\\circ} \\approx 50,3\\text{ (m).}$$
+        `
+      },
+      {
+        id: 4,
+        title: 'Câu 4 • Thực tế độ dài nửa đường tròn',
+        question: `Một trung tâm sự kiện tiệc cưới tại TP.HCM thiết kế sân khấu biểu diễn gồm một phần hình chữ nhật kích thước $8\\text{ (m)}$ và $x\\text{ (m)}$ ($x > 0$) gắn liền với một bục xoay nghệ thuật có dạng nửa hình tròn đường kính đúng bằng cạnh $x\\text{ (m)}$ vươn ra phía trước (như hình vẽ).
+          <div class="mt-3 flex justify-center">
+            <svg viewBox="0 0 340 205" class="w-80 h-auto bg-white border border-slate-200 rounded-xl p-2">
+              <!-- Hình 6.png: Sân khấu nền tím nhạt viền tím đậm + Bục xoay nửa hình tròn nền trắng viền tím đậm -->
+              <!-- Hình chữ nhật Sân khấu: (58,46), rộng 190, cao 144 -->
+              <rect x="58" y="46" width="190" height="144" fill="#f8ecff" stroke="#7200b8" stroke-width="2.6"/>
+              <!-- Bục xoay nửa hình tròn tâm (248, 118), R = 72 -->
+              <path d="M 248,46 A 72,72 0 0,1 248,190" fill="#ffffff" stroke="#7200b8" stroke-width="2.6"/>
+              <line x1="248" y1="46" x2="248" y2="190" stroke="#7200b8" stroke-width="2.6"/>
+              <!-- Nhãn chữ đen đậm y hệt hình 6.png -->
+              <text x="153" y="29" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">8 m</text>
+              <text x="23" y="122" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">x (m)</text>
+              <text x="153" y="122" text-anchor="middle" font-size="14" font-weight="bold" fill="#000000">Sân khấu</text>
+              <text x="284" y="122" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#000000">Bục xoay</text>
+            </svg>
+          </div>
+          <strong>a)</strong> Viết biểu thức thu gọn $P(x)$ theo biến $x$ và hằng số $\\pi$ biểu thị chu vi của toàn bộ sân khấu (phần viền ngoài).<br/>
+          <strong>b)</strong> Để trang trí, trung tâm lắp một dải đèn LED chạy dọc theo toàn bộ chu vi ngoài của sân khấu với tổng chiều dài là $31,42\\text{ m}$. Hãy tính kích thước chiều rộng $x$ của sân khấu (lấy $\\pi \\approx 3,14$).`,
+        solution: `
+          <p><strong>a)</strong> Phần viền ngoài của toàn bộ sân khấu gồm hai cạnh dài $8\\text{ m}$, một cạnh rộng $x\\text{ m}$ ở phía sau và nửa đường tròn đường kính $x\\text{ (m)}$.</p>
+          <p>Chu vi phần viền ngoài của toàn bộ sân khấu là:</p>
+          $$P(x) = 8 + 8 + x + \\frac{1}{2}\\pi x = 16 + \\left(1 + \\frac{\\pi}{2}\\right)x\\text{ (m).}$$
+
+          <p class="mt-3"><strong>b)</strong> Theo đề bài, với $\\pi \\approx 3,14$, ta có $P(x) = 31,42$:</p>
+          $$16 + \\left(1 + \\frac{3,14}{2}\\right)x = 31,42$$
+          $$2,57x = 15,42$$
+          $$x = 6 \\text{ (thỏa mãn } x > 0\\text{).}$$
+          <p>Vậy kích thước chiều rộng $x$ của sân khấu là $6\\text{ m}$.</p>
+        `
+      },
+      {
+        id: 5,
+        title: 'Câu 5 • Giải bài toán cấu tạo số (Lập hệ PT)',
+        question: 'Tìm một số tự nhiên có hai chữ số, biết rằng tổng hai chữ số của nó bằng $11$. Nếu đổi chỗ hai chữ số cho nhau thì ta được một số mới lớn hơn số ban đầu $27$ đơn vị.',
+        solution: `
+          <p>Gọi chữ số hàng chục là $x$, chữ số hàng đơn vị là $y$ ($x, y \\in \\mathbb{N};\\; 1 \\le x \\le 9;\\; 0 \\le y \\le 9$).</p>
+          <p>Số ban đầu là $10x + y$, số mới sau khi đổi chỗ hai chữ số là $10y + x$.</p>
+          <p>Vì tổng hai chữ số bằng $11$ nên ta có phương trình: $x + y = 11$ (1).</p>
+          <p>Vì số mới lớn hơn số ban đầu $27$ đơn vị nên ta có phương trình:</p>
+          $$(10y + x) - (10x + y) = 27 \\Leftrightarrow -9x + 9y = 27 \\Leftrightarrow -x + y = 3 \\quad (2)$$
+          <p>Từ (1) và (2), ta có hệ phương trình:</p>
+          $$\\begin{cases} x + y = 11 \\\\ -x + y = 3 \\end{cases} \\Leftrightarrow \\begin{cases} 2y = 14 \\\\ x = 11 - y \\end{cases} \\Leftrightarrow \\begin{cases} x = 4 \\\\ y = 7 \\end{cases} \\text{ (thỏa mãn).}$$
+          <p>Vậy số tự nhiên có hai chữ số cần tìm là $47$.</p>
+        `
+      },
+      {
+        id: 6,
+        title: 'Câu 6 • Hình học phẳng (Đường tròn & Tam giác đồng dạng)',
+        question: `Cho tam giác $ABC$ vuông tại $A$ ($AB < AC$). Vẽ đường tròn tâm $B$ bán kính $BA$, kí hiệu là $(B; BA)$. Qua điểm $C$, kẻ tiếp tuyến $CD$ với đường tròn $(B)$ ($D$ là tiếp điểm, $D \\ne A$). Đoạn thẳng $BC$ cắt đoạn thẳng $AD$ tại điểm $I$.<br/>
+          <strong>a)</strong> Chứng minh bốn điểm $B, A, C, D$ cùng thuộc đường tròn đường kính $BC$ và $BC \\perp AD$ tại $I$.<br/>
+          <strong>b)</strong> Kẻ đường kính $AE$ của đường tròn $(B)$. Đoạn thẳng $CE$ cắt đường tròn $(B)$ tại điểm thứ hai là $M$ ($M \\ne E$). Chứng minh tam giác $AME$ vuông tại $M$ và $CI \\cdot CB = CM \\cdot CE$.<br/>
+          <strong>c)</strong> Cho $AB = 6\\text{ cm}$ và $AC = 8\\text{ cm}$. Chứng minh tam giác $CIM$ đồng dạng với tam giác $CEB$ và tính diện tích tam giác $BME$ (kết quả viết dưới dạng phân số tối giản).`,
+        solution: `
+          <div class="my-3 flex justify-center">
+            <div class="bg-white border border-emerald-200 rounded-xl p-3">
+              <svg viewBox="0 0 280 225" class="w-72 sm:w-80 h-auto">
+                <!-- Hình học chuẩn mẫu: đường tròn (B; BA) xanh lá #008000, các đoạn xanh navy #00008b, góc vuông giả thiết xám nhạt, chấm đỏ viền đen -->
+                <!-- Đúng tỉ lệ AB=6, AC=8 (1cm = 11px): B(110,125), R=66, A(110,59), E(110,191), C(198,59) -->
+                <circle cx="110" cy="125" r="66" fill="none" stroke="#008000" stroke-width="1.8"/>
+                <!-- Góc vuông giả thiết tại A(110,59) và D(173.4,143.5) -->
+                <polygon points="110,59 118.5,59 118.5,67.5 110,67.5" fill="#d1d5db" stroke="#334155" stroke-width="1"/>
+                <polygon points="173.4,143.5 165.2,141.1 167.6,132.9 175.7,135.3" fill="#d1d5db" stroke="#334155" stroke-width="1"/>
+                <!-- Các đoạn thẳng xanh navy đậm #00008b -->
+                <line x1="110" y1="59" x2="110" y2="191" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="110" y1="59" x2="198" y2="59" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="198" y1="59" x2="173.4" y2="143.5" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="110" y1="125" x2="173.4" y2="143.5" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="110" y1="125" x2="198" y2="59" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="110" y1="59" x2="173.4" y2="143.5" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="198" y1="59" x2="110" y2="191" stroke="#00008b" stroke-width="1.5"/>
+                <line x1="110" y1="59" x2="170.9" y2="99.6" stroke="#00008b" stroke-width="1.35"/>
+                <line x1="110" y1="125" x2="170.9" y2="99.6" stroke="#00008b" stroke-width="1.4"/>
+                <line x1="141.7" y1="101.2" x2="170.9" y2="99.6" stroke="#00008b" stroke-width="1.35"/>
+                <!-- Chấm điểm đỏ viền đen (nhỏ gọn) -->
+                <g fill="#ef4444" stroke="#000000" stroke-width="0.6">
+                  <circle cx="110" cy="125" r="1.5"/>
+                  <circle cx="110" cy="59" r="1.5"/>
+                  <circle cx="110" cy="191" r="1.5"/>
+                  <circle cx="198" cy="59" r="1.5"/>
+                  <circle cx="173.4" cy="143.5" r="1.5"/>
+                  <circle cx="141.7" cy="101.2" r="1.5"/>
+                  <circle cx="170.9" cy="99.6" r="1.5"/>
+                </g>
+                <!-- Tên điểm in nghiêng đen -->
+                <g font-family="Georgia, serif" font-style="italic" font-size="13" fill="#0f172a">
+                  <text x="94" y="131">B</text>
+                  <text x="106" y="48">A</text>
+                  <text x="106" y="208">E</text>
+                  <text x="203" y="57">C</text>
+                  <text x="180" y="152">D</text>
+                  <text x="131" y="114">I</text>
+                  <text x="179" y="102">M</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <p><strong>a)</strong> Gọi $O$ là trung điểm của đoạn thẳng $BC$.</p>
+          <p>Ta có $\\triangle BAC$ vuông tại $A$ (giả thiết) và $\\triangle BDC$ vuông tại $D$ (vì $CD$ là tiếp tuyến của $(B)$ tại $D$ nên $CD \\perp BD$).</p>
+          <p>Trong hai tam giác vuông $\\triangle BAC$ và $\\triangle BDC$ có chung cạnh huyền $BC$, các đường trung tuyến thỏa mãn $OA = OD = OB = OC = \\dfrac{1}{2}BC$.</p>
+          <p>Suy ra bốn điểm $B, A, C, D$ cùng thuộc đường tròn đường kính $BC$.</p>
+          <p>Vì $CA \\perp BA$ tại $A \\in (B)$ nên $CA$ là tiếp tuyến của đường tròn $(B; BA)$.</p>
+          <p>Ta có: $BA = BD$ (bán kính) và $CA = CD$ (tính chất hai tiếp tuyến cắt nhau tại $C$). Suy ra $BC$ là đường trung trực của $AD$, do đó $BC \\perp AD$ tại $I$.</p>
+
+          <p class="mt-3"><strong>b)</strong> Xét $\\triangle AME$ có đường trung tuyến $BM = \\dfrac{1}{2}AE$ (vì $M \\in (B)$) nên $\\triangle AME$ vuông tại $M$, suy ra $AM \\perp CE$.</p>
+          <p>Xét $\\triangle CIA$ và $\\triangle CAB$ có $\\widehat{CIA} = \\widehat{CAB} = 90^\\circ$ và $\\widehat{ACB}$ chung nên $\\triangle CIA \\backsim \\triangle CAB$ (g.g).</p>
+          $$\\frac{CI}{CA} = \\frac{CA}{CB} \\Rightarrow CI \\cdot CB = CA^2 \\quad (1)$$
+          <p>Xét $\\triangle CMA$ và $\\triangle CAE$ có $\\widehat{CMA} = \\widehat{CAE} = 90^\\circ$ và $\\widehat{ACE}$ chung nên $\\triangle CMA \\backsim \\triangle CAE$ (g.g).</p>
+          $$\\frac{CM}{CA} = \\frac{CA}{CE} \\Rightarrow CM \\cdot CE = CA^2 \\quad (2)$$
+          <p>Từ (1) và (2), suy ra $CI \\cdot CB = CM \\cdot CE$.</p>
+
+          <p class="mt-3"><strong>c)</strong> Từ $CI \\cdot CB = CM \\cdot CE$, suy ra $\\dfrac{CI}{CE} = \\dfrac{CM}{CB}$.</p>
+          <p>Xét $\\triangle CIM$ và $\\triangle CEB$ có $\\dfrac{CI}{CE} = \\dfrac{CM}{CB}$ và $\\widehat{BCE}$ chung nên $\\triangle CIM \\backsim \\triangle CEB$ (c.g.c).</p>
+          <p>Với $AB = 6\\text{ cm}$ và $AC = 8\\text{ cm}$, ta có $BE = BA = 6\\text{ cm}$ và $AE = 2AB = 12\\text{ cm}$.</p>
+          <p>Áp dụng định lí Pythagore cho $\\triangle CAE$ vuông tại $A$:</p>
+          $$CE = \\sqrt{CA^2 + AE^2} = \\sqrt{8^2 + 12^2} = \\sqrt{208} = 4\\sqrt{13}\\text{ (cm).}$$
+          <p>Từ hệ thức (2) ở câu b, ta tính được:</p>
+          $$CM = \\frac{CA^2}{CE} = \\frac{64}{4\\sqrt{13}} = \\frac{16\\sqrt{13}}{13}\\text{ (cm)} \\Rightarrow EM = CE - CM = 4\\sqrt{13} - \\frac{16\\sqrt{13}}{13} = \\frac{36\\sqrt{13}}{13}\\text{ (cm).}$$
+          <p>Vì $CA \\perp AE$ nên $CA$ là đường cao ứng với đáy $BE$ của $\\triangle BCE$, suy ra $S_{\\triangle BCE} = \\dfrac{1}{2} \\cdot BE \\cdot CA = \\dfrac{1}{2} \\cdot 6 \\cdot 8 = 24\\text{ (cm}^2)$.</p>
+          <p>Hai tam giác $\\triangle BME$ và $\\triangle BCE$ có chung đường cao hạ từ $B$ xuống $CE$ nên tỉ số diện tích bằng tỉ số hai đáy:</p>
+          $$\\frac{S_{\\triangle BME}}{S_{\\triangle BCE}} = \\frac{EM}{EC} = \\frac{36\\sqrt{13}/13}{4\\sqrt{13}} = \\frac{9}{13} \\Rightarrow S_{\\triangle BME} = \\frac{9}{13} \\cdot 24 = \\frac{216}{13}\\text{ (cm}^2\\text{).}$$
+        `
+      }
+    ];
+
+    // ==================== QUẢN LÝ TRỌN BỘ 3 ĐỀ ====================
+    const EXAMS = {
+      1: { name: 'Đề số 01', questions: QUESTIONS_DE1 },
+      2: { name: 'Đề số 02', questions: QUESTIONS_DE2 },
+      3: { name: 'Đề số 03', questions: QUESTIONS_DE3 }
+    };
+
+    let currentExamId = 1;
+    let QUESTIONS = EXAMS[1].questions;
+    let examStates = {
+      1: { currentIndex: 0, showAnswerMap: {} },
+      2: { currentIndex: 0, showAnswerMap: {} },
+      3: { currentIndex: 0, showAnswerMap: {} }
+    };
+
+    let currentIndex = 0;
+    let showAnswerMap = examStates[1].showAnswerMap;
+
+    function switchExam(examId) {
+      if (examId === currentExamId) return;
+      examStates[currentExamId].currentIndex = currentIndex;
+
+      currentExamId = examId;
+      QUESTIONS = EXAMS[examId].questions;
+      currentIndex = examStates[examId].currentIndex;
+      showAnswerMap = examStates[examId].showAnswerMap;
+
+      [1, 2, 3].forEach(id => {
+        const btn = document.getElementById(`exam-tab-${id}`);
+        if (id === examId) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-slate-900';
+        }
+      });
+      document.getElementById('header-subtitle').textContent = `Toán 9 (KNTT • Phạm vi HK1) • ${EXAMS[examId].name}`;
+
+      renderQuestion();
+    }
+
+    function renderMath(el = document.body) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('question-nav');
+      nav.innerHTML = QUESTIONS.map((q, idx) => {
+        const isCurrent = idx === currentIndex;
+        const revealed = !!showAnswerMap[q.id];
+
+        let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100';
+        if (revealed) {
+          cls = 'bg-emerald-50 border-emerald-400 text-emerald-700 font-bold';
+        }
+        if (isCurrent) {
+          cls += ' ring-2 ring-indigo-600 ring-offset-1';
+        }
+
+        return `
+          <button onclick="goQuestion(${idx})" class="py-2 px-2 rounded-xl border text-xs font-semibold transition ${cls}">
+            Câu ${q.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const revealed = !!showAnswerMap[q.id];
+
+      const answerHtml = revealed ? `
+        <div class="pt-4 border-t border-slate-200">
+          <div class="rounded-xl bg-[#f1fbf6] border border-emerald-200 p-4 sm:p-5 text-sm sm:text-[15px] text-slate-900 space-y-2 leading-relaxed">
+            ${q.solution}
+          </div>
+        </div>
+      ` : '';
+
+      const card = document.getElementById('question-card');
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="inline-block text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">
+            ${q.title}
+          </span>
+        </div>
+
+        <div class="text-base sm:text-lg font-medium text-slate-900 leading-relaxed">
+          ${q.question}
+        </div>
+
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <button onclick="toggleAnswer(${q.id})"
+            class="px-5 py-2.5 rounded-xl text-sm font-semibold transition ${revealed ? 'bg-slate-200 text-slate-800 hover:bg-slate-300' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'}">
+            ${revealed ? 'Ẩn đáp án' : 'Hiện đáp án'}
+          </button>
+        </div>
+
+        ${answerHtml}
+      `;
+
+      document.getElementById('nav-counter').textContent = `Câu ${currentIndex + 1} / ${QUESTIONS.length}`;
+      document.getElementById('btn-prev').disabled = currentIndex === 0;
+      document.getElementById('btn-next').disabled = currentIndex === QUESTIONS.length - 1;
+
+      renderNav();
+      renderMath(card);
+    }
+
+    function goQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function toggleAnswer(id) {
+      showAnswerMap[id] = !showAnswerMap[id];
+      renderQuestion();
+    }
+
+    function resetAll() {
+      examStates[currentExamId] = { currentIndex: 0, showAnswerMap: {} };
+      currentIndex = 0;
+      showAnswerMap = examStates[currentExamId].showAnswerMap;
+      renderQuestion();
+    }
+
+    window.onload = function () {
+      renderQuestion();
+      setTimeout(() => renderMath(document.body), 250);
+    };
+  </script>
+</body>
+</html>
